@@ -45,7 +45,7 @@ then `deploy` does steps 5 and 6. It stops at the first step that fails. Step by
    `www.ciunkos.com/sliding-puzzle*`.
 6. `sh tests/prod.sh` smoke-tests production with curl. Every line must say `ok`. It ends with
    `smoke: all N checks passed` and exit status 0. It creates no data. The same script also runs
-   against a local server: `BASE_URL=http://localhost:8797 sh tests/prod.sh` (it skips the www
+   against a local server: `BASE_URL=http://localhost:8876 sh tests/prod.sh` (it skips the www
    check there).
 
 To see server errors after a deploy, run `npx wrangler tail`. Unexpected errors are logged with

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Smoke test after a deploy: the paths, redirects and headers the app depends on, with curl only.
 # Usage: sh tests/prod.sh                                   (https://ciunkos.com)
-#        BASE_URL=http://localhost:8797 sh tests/prod.sh   (wrangler dev or the Node server)
+#        BASE_URL=http://localhost:8876 sh tests/prod.sh   (wrangler dev or the Node server)
 # Prints each check; stops with exit 1 at the first one that fails. The www redirect is checked only
 # against a real host (not localhost or 127.0.0.1). Read-only: it creates no profile and no game.
 set -u

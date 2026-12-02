@@ -4,7 +4,7 @@ import { expect } from './harness.ts';
 import { openMenu } from './menu.ts';
 
 /** The isolated API started by playwright.config.ts with ENABLE_TEST_ROUTES=1, under the app's prefix. */
-const API_BASE = 'http://localhost:8788/sliding-puzzle/api';
+const API_BASE = 'http://localhost:8875/sliding-puzzle/api';
 
 export const board = (page: Page) => page.getByTestId('board');
 export const moves = (page: Page) => page.getByTestId('moves');

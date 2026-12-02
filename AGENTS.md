@@ -7,7 +7,7 @@ enforced by lint, a script in `scripts/` or a test in `gates/`, and their messag
 
 - `npm run check`: format, lint, types, unit + property tests, gate tests, computed checks, build. One command; it must be green before every commit.
 - `npm run test:e2e`: Playwright against the real servers. `npm run mutate`: mutation testing.
-- `npm run dev`: API on :8787, web on :5173. Scoped tests: `node --import ./scripts/tsx-hooks.js --test src/puzzle`.
+- `npm run dev`: API on :8874, web on :5173. Scoped tests: `node --import ./scripts/tsx-hooks.js --test src/puzzle`.
 - Judge every command by its exit status, never by filtered output.
 
 ## Modules

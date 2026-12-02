@@ -1,12 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Isolated ports and a throwaway SQLite file, so e2e never touches `npm run dev` data.
-const API_PORT = 8788;
+const API_PORT = 8875;
 const WEB_PORT = 5174;
 /** The built app (`npm run build`) on the Node server, for the `app` project. */
 const APP_PORT = 8794;
 /** The built app on `wrangler dev` (the Worker, local D1, no login), for the `worker` project. */
-const WORKER_PORT = 8797;
+const WORKER_PORT = 8876;
 /** The Worker's local D1 and other state: its own folder, never the `npm run worker:dev` one. */
 const WORKER_STATE = '.e2e/wrangler-state';
 

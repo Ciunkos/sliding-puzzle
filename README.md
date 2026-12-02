@@ -69,7 +69,7 @@ Needs Node 26 (see `.nvmrc`).
 
 ```sh
 npm install     # also enables the git hooks
-npm run dev     # API on :8787, web on :5173
+npm run dev     # API on :8874, web on :5173
 ```
 
 ## Commands

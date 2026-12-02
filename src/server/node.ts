@@ -19,7 +19,7 @@ const MIGRATIONS_DIR = fileURLToPath(new URL('../../migrations', import.meta.url
 const WEB_DIR = 'dist/web';
 
 const envSchema = z.object({
-  PORT: z.coerce.number().int().min(1).max(65535).default(8787),
+  PORT: z.coerce.number().int().min(1).max(65535).default(8874),
   DB_PATH: z.string().min(1).default('data/puzzle.db'),
   ENABLE_TEST_ROUTES: z.string().optional(),
   // Usage statistics are off unless a token is set; locally only to try the proxy against a stand-in.

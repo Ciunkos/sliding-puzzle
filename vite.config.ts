@@ -130,7 +130,7 @@ export default defineConfig({
   server: {
     proxy: Object.fromEntries(
       ['/sliding-puzzle/api', '/sliding-puzzle/analytics-config', '/sliding-puzzle/ph'].map(
-        (path) => [path, process.env.API_URL ?? 'http://localhost:8787'],
+        (path) => [path, process.env.API_URL ?? 'http://localhost:8874'],
       ),
     ),
   },
