@@ -180,6 +180,22 @@ describe('scrubEvent and tagApp on what the SDK really sends', () => {
 });
 
 describe('tagApp', () => {
+  test("what other ciunkos.com tools keep in the shared storage (wersja, page, lang, mobile) is not sent as this app's", () => {
+    const leaked = {
+      size: 4,
+      wersja: '2026-12-01',
+      page: 'landing',
+      lang: 'pl',
+      mobile: true,
+      z: 'seo-desk',
+    };
+
+    assert.deepEqual(tagApp({ event: 'page_view', properties: leaked }), {
+      event: 'page_view',
+      properties: { size: 4, z: 'seo-desk', app: 'sliding-puzzle' },
+    });
+  });
+
   test('every event names this app, beside the properties it already has', () => {
     assert.deepEqual(tagApp({ event: 'game_solved', properties: { size: 4, moves: 80 } }), {
       event: 'game_solved',

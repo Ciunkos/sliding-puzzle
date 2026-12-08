@@ -74,11 +74,19 @@ const APP_NAME = 'sliding-puzzle';
  * An event as the SDK is about to send it, with `app` among its properties, and `internal: true`
  * when it comes from the owner's browser (`?i=1`). Anyone else's event has no `internal` at all.
  */
+/**
+ * Kept out of this app's events: the owner mark (set again below when it applies) and what other
+ * ciunkos.com tools register in the localStorage every page of the domain shares, so it would
+ * otherwise ride along on this app's events as if it were its own. `z` (the product a visit came
+ * from) is meant to cross tools and stays.
+ */
+const FOREIGN = new Set(['internal', 'wersja', 'page', 'lang', 'mobile']);
+
 export function tagApp(event: unknown, internal = false): unknown {
   if (!isRecord(event)) return event;
   const properties = Object.fromEntries(
     Object.entries(isRecord(event.properties) ? event.properties : {}).filter(
-      ([key]) => key !== 'internal',
+      ([key]) => !FOREIGN.has(key),
     ),
   );
   return {
