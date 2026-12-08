@@ -70,9 +70,19 @@ export function scrubEvent(event: unknown): unknown {
 /** This app's name on every event: the analytics project is shared with other sites. */
 const APP_NAME = 'sliding-puzzle';
 
-/** An event as the SDK is about to send it, with `app` among its properties. */
-export function tagApp(event: unknown): unknown {
+/**
+ * An event as the SDK is about to send it, with `app` among its properties, and `internal: true`
+ * when it comes from the owner's browser (`?i=1`). Anyone else's event has no `internal` at all.
+ */
+export function tagApp(event: unknown, internal = false): unknown {
   if (!isRecord(event)) return event;
-  const properties = isRecord(event.properties) ? event.properties : {};
-  return { ...event, properties: { ...properties, app: APP_NAME } };
+  const properties = Object.fromEntries(
+    Object.entries(isRecord(event.properties) ? event.properties : {}).filter(
+      ([key]) => key !== 'internal',
+    ),
+  );
+  return {
+    ...event,
+    properties: { ...properties, app: APP_NAME, ...(internal ? { internal: true } : {}) },
+  };
 }

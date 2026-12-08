@@ -28,7 +28,8 @@ export function UsageToggle(): ReactElement {
   const [off, setOff] = useState(optedOut);
   const toggle = () => {
     setOptedOut(!off);
-    setOff(!off);
+    // Read back: the site-wide opt-out (ciunkos.com/privacy) keeps statistics off here too.
+    setOff(optedOut());
   };
   return (
     <section className="usage" data-testid="usage-statistics" aria-labelledby={headingId}>

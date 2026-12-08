@@ -7,7 +7,7 @@ import { z } from 'zod';
 import type { FeatureEvent } from '../game/client.tsx';
 import { analyticsAllowed, scrubEvent, tagApp } from './analytics-policy.ts';
 import { POSTHOG_SDK } from './posthog-sdk.ts';
-import { readOptedOut, writeOptedOut } from './usage-preference.ts';
+import { applyInternalMarker, readOptedOut, writeOptedOut } from './usage-preference.ts';
 
 /**
  * An event this app sends: the page's own (`page_view`, `app_installed`) and a game screen's,
@@ -53,6 +53,20 @@ export function setOptedOut(off: boolean): void {
   if (!off) window.dispatchEvent(new Event(USAGE_SWITCHED_ON));
 }
 
+/**
+ * Reads the owner's `?i=1` / `?i=0` (shared with every ciunkos.com tool) and takes it out of the
+ * address. True when this browser is marked as the owner's.
+ */
+function ownerMarked(): boolean {
+  try {
+    const marker = applyInternalMarker(browserStorage(), location.href);
+    if (marker.address !== undefined) history.replaceState(history.state, '', marker.address);
+    return marker.internal;
+  } catch {
+    return false;
+  }
+}
+
 function allowedHere(): boolean {
   return analyticsAllowed({
     hostname: location.hostname,
@@ -70,7 +84,7 @@ type PostHogGlobal = unknown[] & {
   capture?: (name: string, properties?: Record<string, unknown>) => void;
 };
 
-function sdkConfig(base: string): Record<string, unknown> {
+function sdkConfig(base: string, internal: boolean): Record<string, unknown> {
   return {
     api_host: `${location.origin}${base}ph`,
     ui_host: 'https://eu.posthog.com',
@@ -87,17 +101,17 @@ function sdkConfig(base: string): Record<string, unknown> {
     disable_external_dependency_loading: true,
     respect_dnt: true,
     // The last word on every event: nothing after an opt-out, no web address with a nickname, and
-    // the app's name (the analytics project is shared with other sites).
-    before_send: (event: unknown) => (optedOut() ? null : tagApp(scrubEvent(event))),
+    // the app's name (the analytics project is shared with other sites), and the owner's mark.
+    before_send: (event: unknown) => (optedOut() ? null : tagApp(scrubEvent(event), internal)),
   };
 }
 
 /** Installs the queue, then the pinned SDK, which takes the queue over when it loads. */
-function loadSdk(token: string, base: string): void {
+function loadSdk(token: string, base: string, internal: boolean): void {
   const existing: unknown = Reflect.get(window, 'posthog');
   if (Array.isArray(existing)) return;
   const queue: PostHogGlobal = [];
-  queue._i = [[token, sdkConfig(base)]];
+  queue._i = [[token, sdkConfig(base, internal)]];
   queue.capture = (...args: unknown[]) => queue.push(['capture', ...args]);
   queue.__SV = 1;
   Reflect.set(window, 'posthog', queue);
@@ -120,12 +134,13 @@ function capture(event: AnalyticsEvent): void {
  * it may not, when the server has no token, or when anything on the way fails. Never throws.
  */
 export async function startAnalytics(base: string): Promise<Analytics> {
+  const internal = ownerMarked();
   if (!allowedHere()) return ANALYTICS_OFF;
   try {
     const response = await fetch(`${base}analytics-config`, { cache: 'no-store' });
     const config = configSchema.parse(await response.json());
     if (!config.enabled) return ANALYTICS_OFF;
-    loadSdk(config.token, base);
+    loadSdk(config.token, base, internal);
     return { track: capture };
   } catch {
     return ANALYTICS_OFF;

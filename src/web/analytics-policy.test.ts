@@ -197,4 +197,18 @@ describe('tagApp', () => {
   test('something that is not an event is left as it is', () => {
     assert.deepEqual([tagApp(null), tagApp('page_view'), tagApp([1])], [null, 'page_view', [1]]);
   });
+
+  test("an event from the owner's browser is marked internal", () => {
+    assert.deepEqual(tagApp({ event: 'page_view', properties: { size: 4 } }, true), {
+      event: 'page_view',
+      properties: { size: 4, app: 'sliding-puzzle', internal: true },
+    });
+  });
+
+  test('an event from anyone else carries no internal property at all', () => {
+    assert.deepEqual(tagApp({ event: 'page_view', properties: { internal: true } }, false), {
+      event: 'page_view',
+      properties: { app: 'sliding-puzzle' },
+    });
+  });
 });
