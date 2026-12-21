@@ -32,8 +32,8 @@
     "deploy": "wrangler deploy && sleep 15 && sh tests/prod.sh"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
-    "hono": "^5.0.2",
+    "@hono/node-server": "^2.1.12",
+    "hono": "^5.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",
@@ -50,14 +50,14 @@
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "fast-check": "^4.11.0",
-    "knip": "^6.55.0",
+    "knip": "^6.56.0",
     "miniflare": "^5.20261208.1",
     "oxc-transform": "^0.162.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
+    "vite": "^8.4.3",
     "wrangler": "^4.173.1"
   },
   "overrides": {
