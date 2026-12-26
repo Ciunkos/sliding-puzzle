@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { grid } from '../test-support/grid.ts';
 import { scriptedRng } from '../test-support/scripted-rng.ts';
 import {
@@ -60,9 +60,9 @@ describe('springAt', () => {
     assert.ok(Math.abs(springAt(133.3) - OVERSHOOT) <= CLOSE);
   });
 
-  test('until its peak the spring only moves forward', () => {
+  test('until its peak the spring only moves forward', async () => {
     const time = fc.double({ min: 0, max: 133, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(time, time, (a, b) => {
         // Near 0 ms the spring is 1 minus a decay times a sway that are both almost exactly 1:
         // the subtraction cancels to about 1e-16 of rounding noise. Forward within 1e-12.
@@ -71,8 +71,8 @@ describe('springAt', () => {
     );
   });
 
-  test('once landed the spring stays within its overshoot: never back below 99.5% nor past 4.6%', () => {
-    fc.assert(
+  test('once landed the spring stays within its overshoot: never back below 99.5% nor past 4.6%', async () => {
+    await fc.assert(
       fc.property(fc.double({ min: IMPACT_MS, max: 1000, noNaN: true }), (t) => {
         assert.ok(springAt(t) >= 0.995);
         assert.ok(springAt(t) <= OVERSHOOT + CLOSE);
@@ -127,8 +127,8 @@ describe('shakeAt', () => {
     );
   });
 
-  test('a kick never throws the camera further than its strength', () => {
-    fc.assert(
+  test('a kick never throws the camera further than its strength', async () => {
+    await fc.assert(
       fc.property(TIME, STRENGTH, (t, strength) => {
         const at = shakeAt(t, strength);
         assert.ok(Math.max(Math.abs(at.x), Math.abs(at.y)) <= strength);
@@ -136,8 +136,8 @@ describe('shakeAt', () => {
     );
   });
 
-  test('from halfway (130 ms) on, a kick has died down to a quarter of its strength: (1 - 1/2)^2', () => {
-    fc.assert(
+  test('from halfway (130 ms) on, a kick has died down to a quarter of its strength: (1 - 1/2)^2', async () => {
+    await fc.assert(
       fc.property(fc.double({ min: 130, max: 2000, noNaN: true }), STRENGTH, (t, strength) => {
         const at = shakeAt(t, strength);
         assert.ok(Math.max(Math.abs(at.x), Math.abs(at.y)) <= strength / 4);
@@ -145,8 +145,8 @@ describe('shakeAt', () => {
     );
   });
 
-  test('a kick twice as strong shakes twice as far', () => {
-    fc.assert(
+  test('a kick twice as strong shakes twice as far', async () => {
+    await fc.assert(
       fc.property(TIME, STRENGTH, (t, strength) => {
         assert.ok(Math.abs(shakeAt(t, strength * 2).x - shakeAt(t, strength).x * 2) <= 1e-12);
       }),
@@ -245,8 +245,8 @@ describe('wiggleAt', () => {
     assert.ok(wiggleAt(47.5).turn > 0);
   });
 
-  test('a wiggle never pushes further than 0.012 nor turns further than 0.05 radians', () => {
-    fc.assert(
+  test('a wiggle never pushes further than 0.012 nor turns further than 0.05 radians', async () => {
+    await fc.assert(
       fc.property(TIME, (t) => {
         assert.ok(Math.abs(wiggleAt(t).push) <= 0.012);
         assert.ok(Math.abs(wiggleAt(t).turn) <= 0.05);

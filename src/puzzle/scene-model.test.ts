@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { grid } from '../test-support/grid.ts';
 import {
   adjacentToGap,
@@ -117,8 +117,8 @@ describe('slideAt', () => {
     assert.deepEqual([at.lift, at.done], [0, false]);
   });
 
-  test('on the way to its landing a slide rises and comes down the same: its lift is symmetric', () => {
-    fc.assert(
+  test('on the way to its landing a slide rises and comes down the same: its lift is symmetric', async () => {
+    await fc.assert(
       fc.property(fc.double({ min: 0, max: 100, noNaN: true }), (t) => {
         const lift = slideAt(SLIDE, 1000 + t).lift - slideAt(SLIDE, 1100 - t).lift;
         assert.ok(Math.abs(lift) < 1e-12);
@@ -126,9 +126,9 @@ describe('slideAt', () => {
     );
   });
 
-  test('a slide moves forward without ever falling back until its peak at 133 ms', () => {
+  test('a slide moves forward without ever falling back until its peak at 133 ms', async () => {
     const time = fc.double({ min: 0, max: 133, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(time, time, (a, b) => {
         assert.ok(
           slideAt(SLIDE, 1000 + Math.min(a, b)).x <= slideAt(SLIDE, 1000 + Math.max(a, b)).x,
@@ -143,9 +143,9 @@ describe('slideAt', () => {
     assert.ok(Math.abs(at.y - (0.25 - 0.5 * 0.594)) <= CLOSE * 0.5);
   });
 
-  test('a tile sliding down a column never leaves it', () => {
+  test('a tile sliding down a column never leaves it', async () => {
     const down = { from: { x: 0.25, y: 0.25 }, to: { x: 0.25, y: -0.25 }, start: 0 };
-    fc.assert(
+    await fc.assert(
       fc.property(fc.double({ min: -50, max: 400, noNaN: true }), (t) => {
         assert.equal(slideAt(down, t).x, 0.25);
       }),
@@ -269,9 +269,9 @@ describe('pointerTilt', () => {
     });
   });
 
-  test('wherever the pointer is, the tilt never exceeds the maximum', () => {
+  test('wherever the pointer is, the tilt never exceeds the maximum', async () => {
     const coordinate = fc.double({ min: -1e6, max: 1e6, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(coordinate, coordinate, (x, y) => {
         const tilt = pointerTilt(x, y, RECT);
         assert.ok(Math.hypot(tilt.x, tilt.y) <= MAX_TILT_DEG + 1e-9);
@@ -309,9 +309,9 @@ describe('orientationTilt', () => {
     });
   });
 
-  test('any reading stays within the maximum tilt', () => {
+  test('any reading stays within the maximum tilt', async () => {
     const angle = fc.double({ min: -180, max: 180, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(angle, angle, angle, angle, (beta, gamma, baseBeta, baseGamma) => {
         const tilt = orientationTilt({ beta, gamma }, { beta: baseBeta, gamma: baseGamma });
         assert.ok(Math.hypot(tilt.x, tilt.y) <= MAX_TILT_DEG + 1e-9);
@@ -344,9 +344,9 @@ describe('approach', () => {
     assert.equal(approach(4.995, 5, 1, 80), 5);
   });
 
-  test('two frames of half the time ease as far as one frame of the whole: 120 Hz ends where 60 Hz does', () => {
+  test('two frames of half the time ease as far as one frame of the whole: 120 Hz ends where 60 Hz does', async () => {
     const value = fc.double({ min: -10, max: 10, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(value, value, fc.double({ min: 0, max: 50, noNaN: true }), (from, to, dt) => {
         const twice = approach(approach(from, to, dt / 2, 90), to, dt / 2, 90);
         assert.ok(Math.abs(twice - approach(from, to, dt, 90)) <= 0.01);
@@ -354,9 +354,9 @@ describe('approach', () => {
     );
   });
 
-  test('easing never overshoots its target', () => {
+  test('easing never overshoots its target', async () => {
     const value = fc.double({ min: -10, max: 10, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(value, value, fc.double({ min: 0, max: 1000, noNaN: true }), (from, to, dt) => {
         const next = approach(from, to, dt, 80);
         assert.ok(Math.abs(to - next) <= Math.abs(to - from));

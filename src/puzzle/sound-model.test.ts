@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { grid } from '../test-support/grid.ts';
 import {
   effectLength,
@@ -312,8 +312,8 @@ describe('effectRecipe', () => {
     assert.deepEqual(clicks, CLICK_1_OVERTONE_4);
   });
 
-  test('the woods repeat every five moves, and a negative count clacks like its size', () => {
-    fc.assert(
+  test('the woods repeat every five moves, and a negative count clacks like its size', async () => {
+    await fc.assert(
       fc.property(variations, (variation) => {
         assert.deepEqual(
           effectRecipe('slide', variation),
@@ -351,8 +351,8 @@ describe('effectRecipe', () => {
 });
 
 describe('effect levels and lengths', () => {
-  test('no effect needs taming: each fits the headroom at full level', () => {
-    fc.assert(
+  test('no effect needs taming: each fits the headroom at full level', async () => {
+    await fc.assert(
       fc.property(effects, variations, (effect, variation) => {
         assert.equal(effectScale(effectRecipe(effect, variation)), 1);
       }),
@@ -557,8 +557,8 @@ describe('effectRecipe, a push', () => {
     );
   });
 
-  test('every push fits the headroom without scaling', () => {
-    fc.assert(
+  test('every push fits the headroom without scaling', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 50 }),
         fc.integer({ min: 2, max: 25 }),
@@ -567,8 +567,8 @@ describe('effectRecipe, a push', () => {
     );
   });
 
-  test('every push is over within a fifth of a second', () => {
-    fc.assert(
+  test('every push is over within a fifth of a second', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 50 }),
         fc.integer({ min: 2, max: 25 }),

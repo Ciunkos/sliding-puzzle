@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { grid } from '../test-support/grid.ts';
 import { permutationsWhere, reachableKeys } from '../test-support/reachable.ts';
 import {
@@ -58,8 +58,8 @@ describe('sizeOf and solvedBoard', () => {
 });
 
 describe('isValidBoard', () => {
-  test('every arrangement of the cells of a 3x3, 4x4 or 5x5 board is valid', () => {
-    fc.assert(fc.property(anyBoard, (board) => isValidBoard(board)));
+  test('every arrangement of the cells of a 3x3, 4x4 or 5x5 board is valid', async () => {
+    await fc.assert(fc.property(anyBoard, (board) => isValidBoard(board)));
   });
 
   test('a value that is not 9, 16 or 25 cells is not a board', () => {
@@ -273,8 +273,8 @@ describe('isSolvable on 4x4 boards', () => {
 });
 
 describe('isSolvable on every size', () => {
-  test('swapping two tiles flips whether a board is solvable', () => {
-    fc.assert(
+  test('swapping two tiles flips whether a board is solvable', async () => {
+    await fc.assert(
       fc.property(boardAndTwoTiles, ({ board, a, b }) => {
         fc.pre(a !== b);
         const swapped = board.with(board.indexOf(a), b).with(board.indexOf(b), a);
@@ -283,8 +283,8 @@ describe('isSolvable on every size', () => {
     );
   });
 
-  test('a legal move keeps a board valid and keeps whether it is solvable', () => {
-    fc.assert(
+  test('a legal move keeps a board valid and keeps whether it is solvable', async () => {
+    await fc.assert(
       fc.property(boardAndLegalTile, ({ board, tile }) => {
         const moved = applyMove(board, tile);
         assert.equal(isValidBoard(moved), true);
@@ -343,8 +343,8 @@ describe('legalMoves', () => {
     assert.deepEqual(legalMoves([1, 2, 3, 0]), []);
   });
 
-  test('every board has two, three or four legal moves', () => {
-    fc.assert(fc.property(anyBoard, (board) => [2, 3, 4].includes(legalMoves(board).length)));
+  test('every board has two, three or four legal moves', async () => {
+    await fc.assert(fc.property(anyBoard, (board) => [2, 3, 4].includes(legalMoves(board).length)));
   });
 });
 
@@ -409,8 +409,8 @@ describe('applyMove', () => {
     assert.deepEqual(moved, SOLVED_3_WITH_BLANK_IN_ROW_3);
   });
 
-  test('a move is accepted exactly when the tile is a legal move', () => {
-    fc.assert(
+  test('a move is accepted exactly when the tile is a legal move', async () => {
+    await fc.assert(
       fc.property(
         anyBoard,
         fc.integer({ min: -1, max: 26 }),
@@ -420,8 +420,8 @@ describe('applyMove', () => {
     );
   });
 
-  test('a move swaps the tile and the blank and changes no other cell', () => {
-    fc.assert(
+  test('a move swaps the tile and the blank and changes no other cell', async () => {
+    await fc.assert(
       fc.property(boardAndLegalTile, ({ board, tile }) => {
         const moved = applyMove(board, tile);
         assert.ok(moved);
@@ -431,8 +431,8 @@ describe('applyMove', () => {
     );
   });
 
-  test('sliding the same tile twice restores the board', () => {
-    fc.assert(
+  test('sliding the same tile twice restores the board', async () => {
+    await fc.assert(
       fc.property(boardAndLegalTile, ({ board, tile }) => {
         const once = applyMove(board, tile);
         assert.ok(once);

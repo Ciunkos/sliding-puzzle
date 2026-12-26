@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { repeated } from '../test-support/scripted-rng.ts';
 import {
   describeFlags,
@@ -66,9 +66,9 @@ describe('renderScale', () => {
     assert.deepEqual([renderScale(400, 1, 0), renderScale(0, 2, 0)], [1, 2]);
   });
 
-  test('whatever the board and screen, the drawing buffer is never wider than 2048 device pixels', () => {
+  test('whatever the board and screen, the drawing buffer is never wider than 2048 device pixels', async () => {
     const css = fc.integer({ min: 1, max: 4000 });
-    fc.assert(
+    await fc.assert(
       fc.property(css, fc.double({ min: 0.5, max: 4, noNaN: true }), (width, dpr) => {
         assert.ok(width * renderScale(width, dpr, 0) <= 2048 + 1e-9);
       }),

@@ -116,7 +116,7 @@ const testShape = {
     ],
     messages: {
       noAssertion:
-        'This test asserts nothing: add assert.equal/deepEqual(actual, expected) or fc.assert(fc.property(...)) directly in the test callback.',
+        'This test asserts nothing: add assert.equal/deepEqual(actual, expected) or await fc.assert(fc.property(...)) directly in the test callback.',
       noExpect:
         'This test asserts nothing: add an expect(...) in the test callback (await expect(locator).toHaveText(...) for the UI).',
       tooManyAssertions:
@@ -541,7 +541,7 @@ const TEST_SYNTAX = [
   ),
   ban(
     ':matches(ForStatement, ForInStatement, ForOfStatement, WhileStatement, DoWhileStatement)',
-    'Remove the loop: for many inputs write a fast-check property, fc.assert(fc.property(arb, (x) => ...)), otherwise one test per case.',
+    'Remove the loop: for many inputs write a fast-check property, await fc.assert(fc.property(arb, (x) => ...)), otherwise one test per case.',
   ),
   ban(
     'CallExpression[callee.property.name=/^(forEach|map|reduce|filter|flatMap|every|some)$/]',

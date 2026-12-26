@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   BAR_SECONDS,
   catchUp,
@@ -78,8 +78,8 @@ describe('music', () => {
     assert.deepEqual(pads(2), PAD_VI);
   });
 
-  test('the fourth bar ends the phrase on two long D5s whatever the seed', () => {
-    fc.assert(
+  test('the fourth bar ends the phrase on two long D5s whatever the seed', async () => {
+    await fc.assert(
       fc.property(seeds, (seed) => {
         assert.deepEqual(melody(seed, 3), PHRASE_END_ON_D5);
       }),
@@ -107,8 +107,8 @@ describe('music', () => {
     assert.deepEqual(melody(2, 0), SEED_2_BAR_0);
   });
 
-  test('the piece repeats every 32 bars, and a negative bar is a bar of the loop', () => {
-    fc.assert(
+  test('the piece repeats every 32 bars, and a negative bar is a bar of the loop', async () => {
+    await fc.assert(
       fc.property(seeds, bars, (seed, bar) => {
         assert.deepEqual(musicBar(seed, bar + LOOP_BARS), musicBar(seed, bar));
         assert.deepEqual(musicBar(seed, bar - LOOP_BARS * 3), musicBar(seed, bar));
@@ -116,8 +116,8 @@ describe('music', () => {
     );
   });
 
-  test('the same seed and bar always give the same notes, pads first', () => {
-    fc.assert(
+  test('the same seed and bar always give the same notes, pads first', async () => {
+    await fc.assert(
       fc.property(seeds, bars, (seed, bar) => {
         assert.deepEqual(musicBar(seed, bar), [...pads(bar), ...melody(seed, bar)]);
         assert.deepEqual(musicBar(seed, bar), musicBar(seed, bar));
@@ -125,8 +125,8 @@ describe('music', () => {
     );
   });
 
-  test('every note is gentle: 90 to 900 Hz, quiet, inside its bar and of a real length', () => {
-    fc.assert(
+  test('every note is gentle: 90 to 900 Hz, quiet, inside its bar and of a real length', async () => {
+    await fc.assert(
       fc.property(seeds, bars, fc.nat(), (seed, bar, pick) => {
         const notes = musicBar(seed, bar);
         const note = notes[pick % notes.length];
@@ -143,8 +143,8 @@ describe('music', () => {
     );
   });
 
-  test('a bar plays two to four melody notes: sparse, never silent', () => {
-    fc.assert(
+  test('a bar plays two to four melody notes: sparse, never silent', async () => {
+    await fc.assert(
       fc.property(seeds, bars, (seed, bar) => {
         const count = melody(seed, bar).length;
         assert.deepEqual([count >= 2, count <= 4], [true, true]);
@@ -152,8 +152,8 @@ describe('music', () => {
     );
   });
 
-  test('bars join without a leap: from one bar into the next is at most a fifth', () => {
-    fc.assert(
+  test('bars join without a leap: from one bar into the next is at most a fifth', async () => {
+    await fc.assert(
       fc.property(seeds, bars, (seed, bar) => {
         const last = melody(seed, bar).at(-1);
         const first = melody(seed, bar + 1)[0];

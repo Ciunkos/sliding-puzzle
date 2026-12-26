@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc, { type AsyncCommand } from 'fast-check';
+import * as fc from 'fast-check';
+import type { AsyncCommand } from 'fast-check';
 import { fixedNow, openTestDb } from '../test-support/db.ts';
 import { interleavingDb } from '../test-support/interleaving-db.ts';
 import { createTestProfile } from '../test-support/profiles.ts';
@@ -860,7 +861,7 @@ const COMMANDS = [
 test('any sequence of current, illegal and stale adds stores what a plain counter predicts', async () => {
   // At most 20 adds of at most 3 never reach the target of 100, so the game never finishes.
   await fc.assert(
-    fc.asyncProperty(fc.commands(COMMANDS, { maxCommands: 20 }), async (commands) => {
+    fc.property(fc.commands(COMMANDS, { maxCommands: 20 }), async (commands) => {
       const { service, id } = await setup();
       await service.start(id, { target: 100 });
       const model: Model = { count: 0, version: 1 };

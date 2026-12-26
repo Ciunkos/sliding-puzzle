@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { memoryStorage, THROWING_STORAGE } from '../test-support/memory-storage.ts';
 import { audible, DEFAULT_SOUND, readSound, writeSound } from './sound-preferences.ts';
 
@@ -14,8 +14,8 @@ describe('readSound', () => {
     assert.deepEqual(readSound(memoryStorage({})), { effects: true, music: true, muted: false });
   });
 
-  test('any choice written is read back', () => {
-    fc.assert(
+  test('any choice written is read back', async () => {
+    await fc.assert(
       fc.property(choices, (preferences) => {
         const storage = memoryStorage({});
         writeSound(storage, preferences);

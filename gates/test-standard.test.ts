@@ -450,7 +450,7 @@ test('every reported message tells the author how to fix it', async () => {
 
 const CONFORMING = `import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { boardAfter, grid } from '../test-support/boards.ts';
 import type { GameState } from '../game/index.ts';
 import { applyMove } from './board.ts';
@@ -484,8 +484,8 @@ describe('applyMove', () => {
   });
 });
 
-test('any sequence of legal moves keeps the board solvable', () => {
-  fc.assert(fc.property(fc.array(fc.nat({ max: 3 })), (picks) => isSolvable(boardAfter(picks))));
+test('any sequence of legal moves keeps the board solvable', async () => {
+  await fc.assert(fc.property(fc.array(fc.nat({ max: 3 })), (picks) => isSolvable(boardAfter(picks))));
 });
 
 const NO_GAME: GameState | undefined = undefined;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { decideStart, keepQuery, nicknameFromPath, profilePath } from './url.ts';
 
 /** Vite's BASE_URL: the app's prefix with a trailing slash. */
@@ -75,8 +75,8 @@ describe('nicknameFromPath', () => {
     assert.deepEqual(nicknameFromPath('/elsewhere/p/Ada', BASE), { kind: 'home' });
   });
 
-  test('reading the path of any valid nickname gives that nickname back', () => {
-    fc.assert(
+  test('reading the path of any valid nickname gives that nickname back', async () => {
+    await fc.assert(
       fc.property(VALID_NICKNAME, (nickname) => {
         assert.deepEqual(nicknameFromPath(profilePath(nickname, BASE), BASE), {
           kind: 'profile',
@@ -86,9 +86,9 @@ describe('nicknameFromPath', () => {
     );
   });
 
-  test('any path whatsoever is read without throwing', () => {
+  test('any path whatsoever is read without throwing', async () => {
     // A throw inside the property fails it, so reaching assert.ok means the read did not throw.
-    fc.assert(
+    await fc.assert(
       fc.property(fc.string({ unit: 'binary' }), fc.string(), (tail, raw) => {
         assert.ok(nicknameFromPath(`/sliding-puzzle/p/${tail}`, BASE));
         assert.ok(nicknameFromPath(raw, BASE));
@@ -96,8 +96,8 @@ describe('nicknameFromPath', () => {
     );
   });
 
-  test('any run of percent signs and hex digits after /p/ is read without throwing', () => {
-    fc.assert(
+  test('any run of percent signs and hex digits after /p/ is read without throwing', async () => {
+    await fc.assert(
       fc.property(
         fc.string({ unit: fc.constantFrom('%', 'E', '0', 'A', '4', 'f', 'z') }),
         (tail) => {

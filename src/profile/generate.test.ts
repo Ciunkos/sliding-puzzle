@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { scriptedRng } from '../test-support/scripted-rng.ts';
 import { generateNickname } from './generate.ts';
 import { nicknameSchema } from './index.ts';
@@ -28,8 +28,8 @@ describe('generateNickname', () => {
     assert.equal(generateNickname(scriptedRng([0.5, 0.25, 0.5])), 'merry-falcon-550');
   });
 
-  test('any generated nickname is two lowercase words and 3 digits, accepted by the rules', () => {
-    fc.assert(
+  test('any generated nickname is two lowercase words and 3 digits, accepted by the rules', async () => {
+    await fc.assert(
       fc.property(fc.tuple(UNIT, UNIT, UNIT), (values) => {
         const nickname = generateNickname(scriptedRng(values));
         assert.match(nickname, /^[a-z]+-[a-z]+-\d{3}$/);

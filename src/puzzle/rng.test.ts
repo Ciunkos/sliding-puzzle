@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { grid } from '../test-support/grid.ts';
 import { isSolvable, isSolved, isValidBoard, SIZES, shuffle, sizeOf } from './index.ts';
 import { createRng } from './rng.ts';
@@ -44,9 +44,9 @@ describe('shuffle with a seeded rng', () => {
     );
   });
 
-  test('any seed shuffles to a valid, solvable, unsolved board of the asked size', () => {
+  test('any seed shuffles to a valid, solvable, unsolved board of the asked size', async () => {
     const seed = fc.integer({ min: 0, max: 0xffffffff });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.constantFrom(...SIZES), seed, (size, s) => {
         const board = shuffle(size, createRng(s));
         const facts = {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { minContrast } from '../test-support/contrast.ts';
 import { pagePalette, paletteStyle } from './palettes.ts';
 
@@ -30,8 +30,8 @@ describe('pagePalette', () => {
     });
   });
 
-  test('every page has three colours for each colour scheme', () => {
-    fc.assert(
+  test('every page has three colours for each colour scheme', async () => {
+    await fc.assert(
       fc.property(
         SKIN,
         (skin) => pagePalette(skin).light.length * 10 + pagePalette(skin).dark.length === 33,
@@ -39,14 +39,16 @@ describe('pagePalette', () => {
     );
   });
 
-  test('the HUD text is AA on every colour of every light page', () => {
-    fc.assert(
+  test('the HUD text is AA on every colour of every light page', async () => {
+    await fc.assert(
       fc.property(SKIN, (skin) => minContrast(LIGHT_MUTED, pagePalette(skin).light) >= 4.5),
     );
   });
 
-  test('the HUD text is AA on every colour of every dark page', () => {
-    fc.assert(fc.property(SKIN, (skin) => minContrast(DARK_MUTED, pagePalette(skin).dark) >= 4.5));
+  test('the HUD text is AA on every colour of every dark page', async () => {
+    await fc.assert(
+      fc.property(SKIN, (skin) => minContrast(DARK_MUTED, pagePalette(skin).dark) >= 4.5),
+    );
   });
 });
 

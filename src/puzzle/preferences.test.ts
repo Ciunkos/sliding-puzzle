@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { memoryStorage, THROWING_STORAGE } from '../test-support/memory-storage.ts';
 import {
   readLook,
@@ -97,8 +97,8 @@ describe('startLook', () => {
     assert.equal(startLook('Brave-Otter-100').skin, 'cat');
   });
 
-  test('every nickname starts on a bundled picture', () => {
-    fc.assert(
+  test('every nickname starts on a bundled picture', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 2, maxLength: 30 }), (nickname) =>
         PICTURES.includes(startLook(nickname).skin),
       ),

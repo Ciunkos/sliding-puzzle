@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   checkPhotoFile,
   cropSquare,
@@ -23,9 +23,9 @@ describe('cropSquare', () => {
     assert.deepEqual(cropSquare(800, 800), { x: 0, y: 0, side: 800 });
   });
 
-  test('the square of any photo lies inside it', () => {
+  test('the square of any photo lies inside it', async () => {
     const length = fc.integer({ min: 1, max: 20_000 });
-    fc.assert(
+    await fc.assert(
       fc.property(length, length, (width, height) => {
         const crop = cropSquare(width, height);
         assert.ok(Math.min(crop.x, crop.y) >= 0);

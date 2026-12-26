@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { grid } from '../test-support/grid.ts';
 import {
   COMMIT_SHARE,
@@ -261,8 +261,8 @@ describe('progressOf', () => {
     assert.equal(progressOf('right', 0, 80, CELL), 0);
   });
 
-  test('progress is always between 0 and 1', () => {
-    fc.assert(
+  test('progress is always between 0 and 1', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom('up', 'down', 'left', 'right' as const),
         fc.double({ min: -1e4, max: 1e4, noNaN: true }),
@@ -307,9 +307,9 @@ describe('stepGesture', () => {
     assert.deepEqual(stepGesture(pressed(7), at(0, -20), CELL).step, { kind: 'idle' });
   });
 
-  test('a held tile dragged away from the gap never moves itself, wherever the pointer goes', () => {
+  test('a held tile dragged away from the gap never moves itself, wherever the pointer goes', async () => {
     // Going up or down far enough is a swipe that moves tile 3; tile 2 itself never moves.
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: -400, max: 0 }),
         fc.integer({ min: -400, max: 400 }),
@@ -320,8 +320,8 @@ describe('stepGesture', () => {
     );
   });
 
-  test('a flick away from the gap never commits, however fast', () => {
-    fc.assert(
+  test('a flick away from the gap never commits, however fast', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: -400, max: 0 }),
         fc.integer({ min: 1, max: 80 }),
@@ -599,8 +599,8 @@ describe('one move per pull', () => {
     assert.deepEqual(s2.gesture.board, RECORDED);
   });
 
-  test('however far a held tile is pulled towards the gap, it is one move', () => {
-    fc.assert(
+  test('however far a held tile is pulled towards the gap, it is one move', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 30, max: 400 }),
         fc.integer({ min: 30, max: 400 }),

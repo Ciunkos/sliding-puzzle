@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { grid } from '../test-support/grid.ts';
 import { scriptedRng } from '../test-support/scripted-rng.ts';
 import { celebrationSeed, CONFETTI_COLOURS, confettiAt, createConfetti } from './confetti.ts';
@@ -34,12 +34,12 @@ describe('createConfetti', () => {
     assert.deepEqual(piece, { angle: 0, speed: 0.4, rise: 1, spin: 10, colour: 0, scale: 0.5 });
   });
 
-  test('the same random draws always make the same burst', () => {
+  test('the same random draws always make the same burst', async () => {
     const draws = fc.array(fc.double({ min: 0, max: 1, maxExcluded: true, noNaN: true }), {
       minLength: 60,
       maxLength: 60,
     });
-    fc.assert(
+    await fc.assert(
       fc.property(draws, (values) => {
         assert.deepEqual(
           createConfetti(scriptedRng(values), 10),
@@ -49,8 +49,8 @@ describe('createConfetti', () => {
     );
   });
 
-  test('any draw picks one of the colours of the palette', () => {
-    fc.assert(
+  test('any draw picks one of the colours of the palette', async () => {
+    await fc.assert(
       fc.property(fc.double({ min: 0, max: 1, maxExcluded: true, noNaN: true }), (draw) => {
         const [piece] = createConfetti(scriptedRng([0, 0, 0, 0, draw, 0]), 1);
         assert.ok(piece);

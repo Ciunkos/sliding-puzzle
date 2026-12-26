@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { formatGrid, grid } from './grid.ts';
 
 const NUMBERS = [...Array(36).keys()];
@@ -100,8 +100,8 @@ describe('formatGrid', () => {
     assert.throws(() => formatGrid([1, 2, 0]), /3 cells is not a square board/);
   });
 
-  test('grid reads back exactly what formatGrid wrote for any square board', () => {
-    fc.assert(
+  test('grid reads back exactly what formatGrid wrote for any square board', async () => {
+    await fc.assert(
       fc.property(
         squareBoard,
         (board) => JSON.stringify(grid([formatGrid(board)])) === JSON.stringify(board),

@@ -32,7 +32,7 @@
     "deploy": "wrangler deploy && sleep 15 && sh tests/prod.sh"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.12",
+    "@hono/node-server": "^2.1.13",
     "hono": "^5.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -41,24 +41,24 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
-    "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/tap-runner": "^10.1.1",
+    "@playwright/test": "^1.66.1",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/tap-runner": "^10.2.0",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "fast-check": "^4.11.0",
-    "knip": "^6.56.0",
-    "miniflare": "^5.20261208.1",
-    "oxc-transform": "^0.162.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
+    "fast-check": "^5.0.1",
+    "knip": "^6.56.2",
+    "miniflare": "^5.20261216.0",
+    "oxc-transform": "^0.163.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "prettier": "^3.10.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.3",
-    "wrangler": "^4.173.1"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
   },
   "overrides": {
     "@stryker-mutator/core": {

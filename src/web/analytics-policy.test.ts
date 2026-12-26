@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { analyticsAllowed, scrubEvent, scrubUrl, tagApp } from './analytics-policy.ts';
 
 /** A player on the real site who allowed everything. */
@@ -115,8 +115,8 @@ describe('scrubUrl', () => {
 });
 
 describe('scrubEvent', () => {
-  test('no nickname survives in any property of a profile page view', () => {
-    fc.assert(
+  test('no nickname survives in any property of a profile page view', async () => {
+    await fc.assert(
       fc.property(
         NICKNAME,
         (nickname) => !JSON.stringify(scrubEvent(profilePageView(nickname))).includes(nickname),
@@ -124,8 +124,8 @@ describe('scrubEvent', () => {
     );
   });
 
-  test('no nickname survives anywhere in an event: nested, in arrays, or inside longer text', () => {
-    fc.assert(
+  test('no nickname survives anywhere in an event: nested, in arrays, or inside longer text', async () => {
+    await fc.assert(
       fc.property(
         NICKNAME.chain((nickname) => fc.tuple(fc.constant(nickname), eventNaming(nickname))),
         ([nickname, event]) => !JSON.stringify(scrubEvent(event)).includes(nickname),

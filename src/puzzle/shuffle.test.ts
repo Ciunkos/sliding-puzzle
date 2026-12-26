@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { grid } from '../test-support/grid.ts';
 import { repeated, scriptedRng } from '../test-support/scripted-rng.ts';
 import { isSolvable, isSolved, isValidBoard, SIZES, sizeOf } from './index.ts';
@@ -121,11 +121,11 @@ describe('shuffle', () => {
     );
   });
 
-  test('any picks among the legal moves end on a valid, solvable, unsolved board of the size', () => {
+  test('any picks among the legal moves end on a valid, solvable, unsolved board of the size', async () => {
     const pick = fc.double({ min: 0, max: 1, maxExcluded: true, noNaN: true });
     const picks = fc.array(pick, { minLength: PICKS, maxLength: PICKS });
 
-    fc.assert(
+    await fc.assert(
       fc.property(fc.constantFrom(...SIZES), picks, (size, values) => {
         const board = shuffle(size, scriptedRng(values));
         const facts = {

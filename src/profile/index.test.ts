@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { nicknameKey, nicknameSchema } from './index.ts';
 
 const LENGTH_MESSAGE = /nickname must be 2-30 characters/;
@@ -46,8 +46,8 @@ describe('nicknameSchema', () => {
     assert.throws(() => nicknameSchema.parse('zoé'), CHARACTER_MESSAGE);
   });
 
-  test('any accepted nickname is 2-30 allowed characters and parsing it again changes nothing', () => {
-    fc.assert(
+  test('any accepted nickname is 2-30 allowed characters and parsing it again changes nothing', async () => {
+    await fc.assert(
       fc.property(NICKNAME_LIKE, (input) => {
         fc.pre(nicknameSchema.safeParse(input).success);
         const accepted = nicknameSchema.parse(input);

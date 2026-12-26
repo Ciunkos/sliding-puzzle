@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   contrastRatio,
   DARK_WOOD,
@@ -44,8 +44,8 @@ describe('latticeAt', () => {
     );
   });
 
-  test('every lattice hash is in 0..1', () => {
-    fc.assert(
+  test('every lattice hash is in 0..1', async () => {
+    await fc.assert(
       fc.property(fc.integer(), fc.integer(), fc.integer(), (seed, x, y) => {
         assert.ok(latticeAt(seed, x, y) >= 0);
         assert.ok(latticeAt(seed, x, y) < 1);
@@ -77,8 +77,8 @@ describe('noiseAt', () => {
     );
   });
 
-  test('noise anywhere stays in 0..1', () => {
-    fc.assert(
+  test('noise anywhere stays in 0..1', async () => {
+    await fc.assert(
       fc.property(fc.integer(), coordinate, coordinate, (seed, x, y) => {
         assert.ok(noiseAt(seed, x, y) >= 0);
         assert.ok(noiseAt(seed, x, y) < 1);
@@ -120,8 +120,8 @@ describe('woodAt', () => {
     });
   });
 
-  test('anywhere on any plank the tone stays in 0..1', () => {
-    fc.assert(
+  test('anywhere on any plank the tone stays in 0..1', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 1e6 }), unit, unit, (seed, x, y) => {
         const { tone } = woodAt(DARK_WOOD.tile, seed, x, y);
         assert.ok(tone >= 0);
@@ -172,8 +172,8 @@ describe('normalColour', () => {
 });
 
 describe('grainWindow', () => {
-  test('two different cubes of a board are cut from different places of the plank', () => {
-    fc.assert(
+  test('two different cubes of a board are cut from different places of the plank', async () => {
+    await fc.assert(
       fc.property(
         fc.integer(),
         fc.integer({ min: 1, max: 35 }),
@@ -186,8 +186,8 @@ describe('grainWindow', () => {
     );
   });
 
-  test('a window always stays on the plank', () => {
-    fc.assert(
+  test('a window always stays on the plank', async () => {
+    await fc.assert(
       fc.property(fc.integer(), fc.integer({ min: 1, max: 35 }), unit, (seed, tile, share) => {
         const win = grainWindow(seed, tile, share);
         assert.ok(Math.min(win.x, win.y) >= 0);
@@ -196,8 +196,8 @@ describe('grainWindow', () => {
     );
   });
 
-  test('a cube is never more than 10% darker nor 6% lighter than the plank', () => {
-    fc.assert(
+  test('a cube is never more than 10% darker nor 6% lighter than the plank', async () => {
+    await fc.assert(
       fc.property(fc.integer(), fc.integer({ min: 1, max: 35 }), (seed, tile) => {
         const { shade } = grainWindow(seed, tile, 0.42);
         assert.ok(shade >= 0.9);
@@ -262,8 +262,8 @@ describe('rimWindow', () => {
     assert.deepEqual(rimWindow(0.07, 1), { offset: { x: 1, y: 0.09 }, repeat: { x: -1, y: 0.07 } });
   });
 
-  test('no rail of a frame up to half a plank wide starts before the texture', () => {
-    fc.assert(
+  test('no rail of a frame up to half a plank wide starts before the texture', async () => {
+    await fc.assert(
       fc.property(
         RAIL_WIDTH,
         RAIL,
@@ -272,8 +272,8 @@ describe('rimWindow', () => {
     );
   });
 
-  test('no rail of a frame up to half a plank wide runs past the texture: it never wraps', () => {
-    fc.assert(
+  test('no rail of a frame up to half a plank wide runs past the texture: it never wraps', async () => {
+    await fc.assert(
       fc.property(
         RAIL_WIDTH,
         RAIL,

@@ -2,7 +2,7 @@
 // service on the in-memory database, over a network that loses and repeats requests.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { fixedNow, openTestDb } from '../test-support/db.ts';
 import {
   type Delivery,
@@ -270,7 +270,7 @@ const SCRIPT = fc.array(
 test('over a network that loses and repeats batches, every tap is stored exactly once', async () => {
   // At most 25 adds of at most 3 never reach the target of 1000, so every tap is legal.
   await fc.assert(
-    fc.asyncProperty(SCRIPT, async (script) => {
+    fc.property(SCRIPT, async (script) => {
       const { player, game } = await adaOverFlakyNetwork();
       const { shown, settled } = await playOverFlakyNetwork(
         player,
