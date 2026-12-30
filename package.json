@@ -65,10 +65,10 @@
       "minimatch": "^11.0.12"
     },
     "@stryker-mutator/tap-runner": {
-      "glob": "^14.0.9"
+      "glob": "^15.0.9"
     },
     "miniflare": {
-      "ws": "^8.23.0"
+      "ws": "^8.23.4"
     }
   }
 }
